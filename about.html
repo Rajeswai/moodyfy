@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% block title %}About - Moodify{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #0B0014;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ========== HERO ========== */
+  .about-hero {
+    background: linear-gradient(rgba(11, 0, 20, 0.85), rgba(11, 0, 20, 0.85)),
+                url("https://thumbs.dreamstime.com/b/colorful-swirling-background-musical-notes-scattered-throughout-colorful-swirling-background-musical-notes-scattered-318189117.jpg") center/cover no-repeat;
+    text-align: center;
+    padding: 150px 20px 120px;
+  }
+  .about-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ff00cc;
+    text-shadow: 0 0 30px rgba(255,0,204,0.7);
+  }
+  .about-hero p {
+    font-size: 1.1rem;
+    color: #e3d1f9;
+    max-width: 760px;
+    margin: 20px auto;
+    line-height: 1.7;
+  }
+
+  /* ========== CONTENT SECTIONS ========== */
+  .about-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, #1A0033, #0B0014);
+  }
+  .about-section:nth-child(even) {
+    background: linear-gradient(135deg, #25003D, #180028);
+  }
+  .about-section .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .about-img {
+    flex: 1 1 45%;
+    text-align: center;
+  }
+  .about-img img {
+    width: 100%;
+    max-width: 480px;
+    height: 340px; 
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 0, 204, 0.25);
+    border: 1px solid rgba(255, 0, 204, 0.3);
+    transition: all 0.4s ease;
+  }
+  .about-img img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 60px rgba(255, 0, 204, 0.45);
+  }
+
+  .about-text {
+    flex: 1 1 50%;
+  }
+  .about-text h2 {
+    color: #ff00cc;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 2.3rem;
+    text-shadow: 0 0 25px rgba(255,0,204,0.6);
+  }
+  .about-text p {
+    color: #E9C6F9;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .divider {
+    width: 90%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ff00cc, transparent);
+    margin: 0 auto;
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 992px) {
+    .about-section .container {
+      flex-direction: column;
+      text-align: center;
+    }
+    .about-img img {
+      max-width: 420px;
+      height: 280px;
+    }
+    .about-text {
+      padding-top: 20px;
+    }
+  }
+</style>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="container">
+    <h1>About Moodify 🎶</h1>
+    <p>Moodify merges <strong>AI, music, and emotion</strong> into one harmonious experience — redefining how you listen and turning every mood into a personalized playlist.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OUR STORY -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-img">
+      <img src="https://wallpaper-house.com/data/out/9/wallpaper2you_349693.jpg" alt="Our Story">
+    </div>
+    <div class="about-text">
+      <h2>Our Story</h2>
+      <p>Moodify began as a dream — to make technology truly feel human. Our team wanted to bridge emotions and music through AI. From long nights of experimentation to breakthroughs, we built something that doesn’t just play music — it *understands* you.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OUR MISSION -->
+<!-- OUR MISSION -->
+<section class="about-section">
+  <div class="container">
+
+    <!-- TEXT LEFT -->
+    <div class="about-text">
+      <h2>Our Mission</h2>
+      <p>We aim to redefine how people experience sound. Moodify creates playlists powered by emotion detection — so every beat, every lyric, and every rhythm speaks your mood perfectly.</p>
+      <p>Through AI-powered personalization, we’re changing how you connect to music — deeply and emotionally.</p>
+    </div>
+
+    <!-- IMAGE RIGHT -->
+    <div class="about-img">
+      <img src="https://i.ytimg.com/vi/QUDxaeyvcAo/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB3QLaqeKu_z355x8wjSva-ikOA8g" 
+           alt="Our Mission">
+    </div>
+
+  </div>
+</section>
+
+
+<div class="divider"></div>
+
+<!-- OUR VISION -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-img">
+      <img src="https://www.fullsail.edu/assets/ext/about/about-fsStories-hero/20-plus-show-production-grads-work-on-biggest-tours-of-2022-hero.jpg" alt="Our Vision">
+    </div>
+    <div class="about-text">
+      <h2>Our Vision</h2>
+      <p>We envision a future where Artificial Intelligence and human feelings coexist in harmony. Moodify aspires to become the global leader in emotion-aware sound experiences — connecting people not just through music, but through *feeling*.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

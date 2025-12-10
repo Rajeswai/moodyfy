@@ -1,0 +1,470 @@
+{% extends "base.html" %}
+{% block title %}Player - Moodify{% endblock %}
+
+{% block content %}
+
+<style>
+  body {
+    background: radial-gradient(circle at top left, #0b0018, #1a0033);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .voice-assistant {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #ff00cc;
+    color: white;
+    font-size: 30px;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(255, 0, 204, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow: hidden;
+  }
+
+  .voice-assistant:hover {
+    transform: scale(1.12);
+    background: #ff33cc;
+  }
+
+  .voice-assistant .voice-icon {
+    position: absolute;
+    font-size: 32px;
+    transition: opacity 0.2s ease;
+  }
+
+  .voice-assistant .voice-waves {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .voice-assistant .voice-waves span {
+    display: block;
+    width: 6px;
+    height: 12px;
+    background: white;
+    border-radius: 3px;
+    animation: wave 0.8s ease-in-out infinite;
+  }
+
+  .voice-assistant .voice-waves span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-assistant .voice-waves span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-assistant .voice-waves span:nth-child(4) { animation-delay: 0.45s; }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.7); opacity: 0.6; }
+    50% { transform: scaleY(1.6); opacity: 1; }
+  }
+
+  .voice-assistant.listening {
+    animation: pulse 1s infinite;
+  }
+
+  .voice-assistant.listening .voice-icon {
+    opacity: 0;
+  }
+
+  .voice-assistant.listening .voice-waves {
+    opacity: 1;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 20px rgba(255, 0, 204, 0.4); transform: scale(1); }
+    50% { box-shadow: 0 0 35px rgba(255, 51, 204, 0.7); transform: scale(1.08); }
+    100% { box-shadow: 0 0 20px rgba(255, 0, 204, 0.4); transform: scale(1); }
+  }
+
+  .voice-status {
+    position: fixed;
+    bottom: 120px;
+    right: 35px;
+    background: rgba(15, 0, 30, 0.8);
+    border: 1px solid rgba(255, 0, 204, 0.5);
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: #ffb3ff;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    display: none;
+    z-index: 1000;
+  }
+
+  /* ===== BANNER SECTION ===== */
+  .player-banner {
+    background: linear-gradient(rgba(10, 0, 25, 0.7), rgba(10, 0, 25, 0.7)),
+      url('https://img.freepik.com/premium-photo/headphones-with-music-notes-headband-purple-background_1204450-18430.jpg?semt=ais_hybrid&w=740&q=80') center/cover no-repeat;
+    text-align: center;
+    padding: 140px 20px 120px;
+    color: #fff;
+    border-bottom: 2px solid rgba(255, 0, 200, 0.2);
+  }
+
+  .player-banner h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #FF00C8;
+    text-shadow: 0 0 25px rgba(255,0,200,0.6);
+  }
+
+  .player-banner p {
+    font-size: 1.2rem;
+    color: #E6D6FF;
+    margin-top: 10px;
+  }
+
+  /* ===== PLAYER SECTION ===== */
+  .player-section {
+    text-align: center;
+    padding: 80px 20px 120px;
+    color: #fff;
+  }
+
+  .player-section h2 {
+    color: #FF00C8;
+    font-weight: 700;
+    font-size: 2.5rem;
+    text-shadow: 0 0 25px rgba(255, 0, 200, 0.4);
+  }
+
+  .player-section p {
+    color: #c8b5f7;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+
+  /* ===== CAMERA CONTAINER ===== */
+  .camera-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,0,200,0.2);
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 0 25px rgba(255,0,200,0.15);
+    backdrop-filter: blur(12px);
+  }
+
+  video {
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255,0,200,0.3);
+  }
+
+  .btn-detect {
+    background: linear-gradient(90deg, #FF00C8, #FF66FF);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 25px;
+    box-shadow: 0 0 20px rgba(255, 0, 200, 0.3);
+  }
+
+  .btn-detect:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255, 0, 200, 0.5);
+  }
+
+  /* ===== RESULT AREA ===== */
+  #result {
+    margin-top: 40px;
+    text-align: center;
+  }
+
+  #result h4 {
+    font-size: 1.5rem;
+    color: #FFB3EC;
+    font-weight: 600;
+  }
+
+  #result audio {
+    margin-top: 15px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 480px;
+    outline: none;
+    box-shadow: 0 0 25px rgba(255, 0, 200, 0.3);
+  }
+
+  /* ===== LOADING ===== */
+  #loading p {
+    color: #E2C8FF;
+    font-style: italic;
+  }
+
+  @media (max-width: 768px) {
+    .player-banner h1 { font-size: 2.3rem; }
+    .player-section h2 { font-size: 2rem; }
+    .camera-box { padding: 25px; }
+  }
+</style>
+
+<!-- ===== BANNER ===== -->
+<section class="player-banner">
+  <h1>AI Mood Player 🎧</h1>
+  <p>Experience the power of emotion-based music — powered by Moodify AI</p>
+</section>
+
+<!-- ===== PLAYER SECTION ===== -->
+<section class="player-section">
+  <div class="container">
+    <h2>Let Moodify Detect Your Mood</h2>
+    <p>Allow camera access and let our AI pick the perfect song for you!</p>
+
+    <div class="camera-box">
+      <video id="video" width="480" height="360" autoplay muted playsinline></video><br>
+      <button id="capture" class="btn-detect">Detect Mood</button>
+      <div id="loading" class="mt-3" style="display: none;">
+        <p>Detecting your mood... Please wait...</p>
+      </div>
+      <div id="result"></div>
+    </div>
+  </div>
+</section>
+
+<div id="voiceStatus" class="voice-status"></div>
+<div id="voiceButton" class="voice-assistant" onclick="startVoiceCommandPlayer()">
+  <div class="voice-icon">🎤</div>
+  <div class="voice-waves">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<script>
+  let videoStream = null;
+  let currentAudio = null;
+
+  async function startCamera() {
+    const video = document.getElementById('video');
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      video.srcObject = stream;
+      videoStream = stream;
+      console.log('Camera started successfully');
+    } catch (err) {
+      console.error('Camera error:', err);
+      alert("Camera access denied or unavailable. Please allow camera access and refresh the page.");
+    }
+  }
+
+  // Start camera when page loads
+  function initializeApp() {
+    startCamera();
+    
+    const captureBtn = document.getElementById('capture');
+    if (captureBtn) {
+      captureBtn.addEventListener('click', async () => {
+        const video = document.getElementById('video');
+        const resultDiv = document.getElementById('result');
+        const loadingDiv = document.getElementById('loading');
+        
+        if (!video.videoWidth || !video.videoHeight) {
+          alert('Please wait for camera to initialize...');
+          return;
+        }
+
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio = null;
+        }
+
+        loadingDiv.style.display = 'block';
+        resultDiv.innerHTML = '';
+        captureBtn.disabled = true;
+        captureBtn.textContent = 'Detecting...';
+
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(video, 0, 0);
+          const data = canvas.toDataURL('image/jpeg', 0.8);
+
+          const res = await fetch('/detect_mood', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image: data })
+          });
+
+          if (!res.ok) throw new Error(`Server error: ${res.status}`);
+
+          const result = await res.json();
+
+          if (result.status === 'error') throw new Error(result.error || 'Unknown error occurred');
+
+          let resultHTML = `
+            <h4 class="mt-4">Detected Mood: 
+              <strong style="text-transform: capitalize; color: #ff6bdf;">${result.mood}</strong>
+            </h4>`;
+
+          if (result.song) {
+            resultHTML += `
+              <div class="mt-3">
+                <audio id="moodAudio" controls>
+                  <source src="${result.song}" type="audio/mpeg">
+                  Your browser does not support the audio element.
+                </audio>
+                <p class="mt-2" style="color:#bfaaff;">Playing: ${result.song.split('/').pop()}</p>
+              </div>`;
+          } else {
+            resultHTML += '<p class="text-danger mt-3">No song found for this mood. Please check if music files are available.</p>';
+          }
+
+          resultDiv.innerHTML = resultHTML;
+
+          if (result.song) {
+            const audio = document.getElementById('moodAudio');
+            if (audio) {
+              currentAudio = audio;
+              audio.play().catch(() => {
+                const playMsg = document.createElement('p');
+                playMsg.style.color = '#ff9aff';
+                playMsg.textContent = 'Click the play button above to start the music 🎶';
+                resultDiv.appendChild(playMsg);
+              });
+            }
+          }
+
+        } catch (error) {
+          console.error('Error detecting mood:', error);
+          resultDiv.innerHTML = `
+            <div class="alert alert-danger mt-3">
+              <strong>Error:</strong> ${error.message || 'Failed to detect mood. Please try again.'}
+            </div>`;
+        } finally {
+          loadingDiv.style.display = 'none';
+          captureBtn.disabled = false;
+          captureBtn.textContent = 'Detect Mood';
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeApp);
+  } else {
+    initializeApp();
+  }
+
+  window.addEventListener('beforeunload', () => {
+    if (videoStream) videoStream.getTracks().forEach(track => track.stop());
+    if (currentAudio) currentAudio.pause();
+  });
+
+  function showStatus(el, text, duration = 2500) {
+    if (!el) return;
+    if (el._timer) {
+      clearTimeout(el._timer);
+      el._timer = null;
+    }
+    if (!text) {
+      el.textContent = "";
+      el.style.display = 'none';
+      return;
+    }
+    el.textContent = text;
+    el.style.display = 'block';
+    if (duration > 0) {
+      el._timer = setTimeout(() => {
+        el.textContent = "";
+        el.style.display = 'none';
+        el._timer = null;
+      }, duration);
+    }
+  }
+
+  function cleanSongName(rawTranscript) {
+    if (!rawTranscript) return "";
+    let text = rawTranscript.toLowerCase();
+    if (text.startsWith("play ")) {
+      text = text.slice(5);
+    } else if (text.includes(" play ")) {
+      text = text.split(" play ").pop();
+    }
+    text = text
+      .replace(/\b(play|song|please|music|on youtube|from youtube|open)\b/g, " ")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!text) {
+      text = rawTranscript.toLowerCase().trim();
+    }
+    return text;
+  }
+
+  function startVoiceCommandPlayer() {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+      alert("Voice recognition not supported in this browser.");
+      return;
+    }
+
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+
+    const statusEl = document.getElementById('voiceStatus');
+    const buttonEl = document.getElementById('voiceButton');
+
+    recognition.onstart = () => {
+      showStatus(statusEl, "Listening...", 0);
+      if (buttonEl) buttonEl.classList.add('listening');
+    };
+
+    recognition.onend = () => {
+      if (buttonEl) buttonEl.classList.remove('listening');
+      if (statusEl && !statusEl.textContent) {
+        statusEl.style.display = 'none';
+      } else {
+        showStatus(statusEl, "", 0);
+      }
+    };
+
+    recognition.onerror = (event) => {
+      console.error("Voice error:", event.error);
+      showStatus(statusEl, " Please try again!", 2000);
+      if (buttonEl) buttonEl.classList.remove('listening');
+    };
+
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript.toLowerCase();
+      let songName = cleanSongName(transcript);
+      console.log("🎧 You said:", transcript);
+
+      if (songName.length > 0) {
+        showStatus(statusEl, `Opening "${songName}" on YouTube...`, 0);
+        window.location.href = `/youtube_redirect?song=${encodeURIComponent(songName)}`;
+      } else {
+        showStatus(statusEl, 'Say "Play" followed by a song.', 2500);
+      }
+
+      if (buttonEl) buttonEl.classList.remove('listening');
+    };
+
+    recognition.start();
+  }
+</script>
+
+{% endblock %}

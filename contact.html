@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% block title %}Contact - Moodify{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ===== CONTACT PAGE PREMIUM STYLING ===== */
+  body {
+    background: linear-gradient(135deg, #1A002D 0%, #2E004F 100%);
+  }
+
+  .contact-section {
+    color: #fff;
+    padding: 100px 30px 80px;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .contact-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .contact-header h1 {
+    color: #FF00C8;
+    font-size: 2.8rem;
+    font-weight: 700;
+  }
+
+  .contact-header p {
+    color: #E6D6FF;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    line-height: 1.7;
+  }
+
+  /* ===== TWO COLUMN LAYOUT ===== */
+  .contact-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 50px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ===== FORM SECTION ===== */
+  .contact-form {
+    flex: 1 1 480px;
+    background: rgba(46, 0, 79, 0.5);
+    border: 1px solid rgba(255, 0, 200, 0.3);
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(255, 0, 200, 0.1);
+  }
+
+  .contact-form h2 {
+    color: #FF00C8;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s ease;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    box-shadow: 0 0 8px #FF00C8;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: #c7a9ff;
+  }
+
+  .contact-form button {
+    width: 100%;
+    background-color: #FF00C8;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+  }
+
+  .contact-form button:hover {
+    background-color: #FF33D7;
+    transform: scale(1.05);
+  }
+
+  /* ===== MAP SECTION ===== */
+  .map-container {
+    flex: 1 1 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(255, 0, 200, 0.2);
+    margin: 0;
+    padding: 0;
+  }
+
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    border: none;
+    display: block;
+  }
+
+  /* ===== REMOVE EXTRA GAP BELOW ===== */
+  .contact-section::after {
+    content: "";
+    display: none;
+  }
+
+  @media (max-width: 992px) {
+    .contact-container {
+      flex-direction: column;
+      align-items: center;
+    }
+    .contact-form, .map-container {
+      width: 100%;
+      max-width: 600px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+  <div class="contact-header">
+    <h1>Get in Touch with <span style="color:#FFB3EC;">Moodify</span></h1>
+    <p>
+      Have a question, idea, or collaboration in mind?  
+      Reach out — we’d love to connect with you!
+    </p>
+  </div>
+
+  <div class="contact-container">
+    <!-- LEFT: CONTACT FORM -->
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form action="#" method="POST">
+        <input type="text" name="name" placeholder="Your Full Name" required>
+        <input type="email" name="email" placeholder="Your Email Address" required>
+        <textarea name="message" rows="5" placeholder="Write your message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- RIGHT: GOOGLE MAP -->
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.853999955851!2d88.43119507444602!3d22.578518334073447!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0274bdc556e0a9%3A0x4a6a2e49e759b73d!2sTechno%20India%20University!5e0!3m2!1sen!2sin!4v1731332074820!5m2!1sen!2sin"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+{% endblock %}

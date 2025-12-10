@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% block title %}Subscribe - Moodify{% endblock %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(135deg, #0A001A, #1A0033);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* ===== Banner Section ===== */
+  .banner {
+    background: linear-gradient(rgba(10, 0, 25, 0.6), rgba(10, 0, 25, 0.6)),
+      url('https://img.freepik.com/premium-photo/bright-musical-background_476363-6644.jpg?semt=ais_hybrid&w=740&q=80') center/cover no-repeat;
+    text-align: center;
+    padding: 200px 40px;
+    color: #fff;
+  }
+
+  .banner h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #FF00C8;
+    text-shadow: 0 0 25px rgba(255,0,200,0.5);
+  }
+
+  .banner p {
+    font-size: 1.2rem;
+    color: #E2C8FF;
+    margin-top: 10px;
+  }
+
+  /* ===== Subscription Section ===== */
+  .subscribe-section {
+    text-align: center;
+    padding: 100px 20px 120px;
+    color: #fff;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #FF00C8;
+    text-shadow: 0 0 25px rgba(255,0,200,0.4);
+  }
+
+  .section-subtitle {
+    color: #E2C8FF;
+    font-size: 1.2rem;
+    margin-bottom: 70px;
+  }
+
+  /* ===== PLAN CARDS ===== */
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+  }
+
+  .plan-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255, 0, 200, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255, 0, 200, 0.15);
+    padding: 40px 30px;
+    width: 280px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(255, 0, 200, 0.3);
+  }
+
+  .plan-card h3 {
+    color: #FF00C8;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .plan-card p {
+    color: #E6D6FF;
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 60px;
+  }
+
+  .price {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #FFB3EC;
+    margin: 20px 0;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, #FF00C8, #FF66FF);
+    border: none;
+    padding: 12px 25px;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 0, 200, 0.4);
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 0, 200, 0.6);
+  }
+
+  /* Highlighted Premium Card */
+  .plan-card.premium {
+    background: linear-gradient(135deg, rgba(46,0,79,0.8), rgba(100,0,150,0.6));
+    border: 2px solid #FF00C8;
+    transform: scale(1.05);
+  }
+
+  .plan-card.premium:hover {
+    transform: scale(1.08);
+  }
+
+  @media (max-width: 768px) {
+    .section-title { font-size: 2.2rem; }
+    .cards { gap: 25px; }
+    .plan-card { width: 90%; max-width: 350px; }
+  }
+</style>
+
+<!-- ===== Banner Section ===== -->
+<section class="banner">
+  <h1>Unlock Your Music Journey 🎵</h1>
+  <p>Subscribe to Moodify and experience AI-powered emotional soundscapes.</p>
+</section>
+
+<!-- ===== Subscription Section ===== -->
+<section class="subscribe-section">
+  <div class="container">
+    <h2 class="section-title">Choose Your Plan</h2>
+    <p class="section-subtitle">
+      Unlock a world of AI-driven music experiences designed around your emotions.
+    </p>
+
+    <div class="cards">
+      <div class="plan-card">
+        <h3>Free Trial</h3>
+        <p>Enjoy 15 days of unlimited AI-powered music experience!</p>
+        <div class="price">₹0 / 15 Days</div>
+        <button class="btn-primary">Start Free Trial</button>
+      </div>
+
+      <div class="plan-card">
+        <h3>1-Month Plan</h3>
+        <p>Explore Moodify Premium features with full access and emotion tracking.</p>
+        <div class="price">₹299 / Month</div>
+        <button class="btn-primary">Subscribe Now</button>
+      </div>
+
+      <div class="plan-card premium">
+        <h3>3-Month Plan</h3>
+        <p>Save 10% and dive deep into personalized AI playlists for every mood.</p>
+        <div class="price">₹799 / 3 Months</div>
+        <button class="btn-primary">Get Premium</button>
+      </div>
+
+      <div class="plan-card">
+        <h3>6-Month Plan</h3>
+        <p>Best for music lovers — get continuous AI emotion-based playlists & updates.</p>
+        <div class="price">₹1499 / 6 Months</div>
+        <button class="btn-primary">Subscribe Now</button>
+      </div>
+
+      <div class="plan-card">
+        <h3>Annual Plan</h3>
+        <p>Save 20% — enjoy Moodify Premium for a full year with exclusive features!</p>
+        <div class="price">₹2799 / Year</div>
+        <button class="btn-primary">Subscribe Now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

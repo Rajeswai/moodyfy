@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+{% block title %}Moodify - Feel the Music{% endblock %}
+{% block content %}
+<style>
+  body {
+    background-color: #0B0014;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ---------- HERO BANNER ---------- */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 160px 20px 130px;
+    background: linear-gradient(rgba(11, 0, 20, 0.75), rgba(11, 0, 20, 0.75)),
+                url("https://img.pikbest.com/wp/202408/headphones-music-notes-musical-infused-geometric-3d-on-a-vibrant-purple-background_9634732.jpg!bw700") center/cover no-repeat;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ff00cc;
+    text-shadow: 0 0 25px rgba(255, 0, 204, 0.7);
+  }
+  .hero p {
+    color: #e3d1f9;
+    font-size: 1.1rem;
+    margin: 15px auto 25px;
+    max-width: 750px;
+    line-height: 1.6;
+  }
+  .btn-main {
+    background: linear-gradient(90deg, #ff00cc, #ff66ff);
+    border: none;
+    padding: 14px 36px;
+    color: white;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: 0.3s;
+  }
+  .btn-main:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #ff00cc;
+  }
+
+  /* ---------- FEATURE SECTION ---------- */
+  .features {
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+  .features h2 {
+    color: #ff00cc;
+    font-weight: 700;
+    margin-bottom: 50px;
+    text-shadow: 0 0 20px rgba(255, 0, 204, 0.6);
+    font-size: 2.4rem; /* same as vibe-section */
+  }
+  .feature-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+  .feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    overflow: hidden;
+    width: 280px;
+    transition: 0.4s;
+    box-shadow: 0 0 25px rgba(255, 0, 204, 0.15);
+  }
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 35px rgba(255, 0, 204, 0.4);
+  }
+  .feature-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+  }
+  .feature-card .info {
+    padding: 20px 18px;
+  }
+  .feature-card h3 {
+    color: #ff66ff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    color: #d9c8f4;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- MUSIC VIBE SECTION ---------- */
+  .vibe-section {
+    background: linear-gradient(180deg, #15002b, #0B0014);
+    padding: 80px 0 40px;
+    text-align: center;
+    margin-bottom: 0;
+  }
+  .vibe-section h2 {
+    color: #ff00cc;
+    font-weight: 700;
+    font-size: 2.4rem; /* matched here */
+    margin-bottom: 50px;
+    text-shadow: 0 0 25px rgba(255, 0, 204, 0.6);
+  }
+  .vibe-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+  .vibe-card {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    overflow: hidden;
+    width: 260px;
+    transition: 0.4s;
+    border: 1px solid rgba(255, 0, 204, 0.25);
+    box-shadow: 0 0 20px rgba(255, 0, 204, 0.1);
+  }
+  .vibe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 40px rgba(255, 0, 204, 0.4);
+  }
+  .vibe-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .vibe-card .info {
+    padding: 18px;
+  }
+  .vibe-card h4 {
+    color: #ffb3ff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .vibe-card p {
+    color: #d9c7e8;
+    font-size: 0.93rem;
+  }
+
+  @media (max-width: 768px) {
+    .feature-card,
+    .vibe-card {
+      width: 90%;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+  }
+</style>
+
+<!-- ---------- HERO SECTION ---------- -->
+<section class="hero">
+  <h1>Feel the Music with Moodify 🎧</h1>
+  <p>AI meets rhythm — Moodify detects your emotions and syncs the perfect track for your vibe. Let your feelings play the beats!</p>
+  <button class="btn-main">Start Listening</button>
+</section>
+
+<!-- ---------- FEATURE SECTION ---------- -->
+<section class="features">
+  <div class="container">
+    <h2>Why Choose Moodify?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/6309ced3512fea636ac15fe5/29e7aff0-f397-426f-a816-19bdb3588f5e/New+Detection+Tool+Targets+Copyright+in+AI-Generated+Music+-+Rareform+Audio.png" alt="AI Detection">
+        <div class="info">
+          <h3>Smart AI Detection</h3>
+          <p>Instantly recognizes your emotions and picks songs that match your mood.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://i.ytimg.com/vi/IlLmI5j7el0/maxresdefault.jpg" alt="Auto Music">
+        <div class="info">
+          <h3>Auto Music Selection</h3>
+          <p>Say goodbye to searching — let Moodify curate the perfect playlist for you.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://images.ctfassets.net/uwziq2n2fyp8/2r2pA7PTtVZCCgJXACwjyM/23521ec5886b93a1cd69295201e8e301/Music_blog_.jpg?w=750&h=750&fl=progressive&q=100&fm=jpg" alt="Mood Sync">
+        <div class="info">
+          <h3>Mood Sync</h3>
+          <p>Sync your emotions with every beat — real-time music matching.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <img src="https://static0.anpoimages.com/wordpress/wp-content/uploads/2025/05/turn-media-library-into-ai-playlists.png?w=1600&h=900&fit=crop" alt="AI Playlist">
+        <div class="info">
+          <h3>AI Playlist Learning</h3>
+          <p>The more you listen, the smarter Moodify gets at knowing your vibe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- MUSIC VIBE SECTION ---------- -->
+<section class="vibe-section">
+  <div class="container">
+    <h2>Discover the Vibe That Matches You 🎶</h2>
+    <div class="vibe-grid">
+      <div class="vibe-card">
+        <img src="https://as2.ftcdn.net/jpg/05/02/22/93/1000_F_502229364_Sp58S772XrIs9OMfp2dO8i1K72qZhi5P.jpg" alt="Happy Mood">
+        <div class="info">
+          <h4>Happy Beats</h4>
+          <p>Feel the joy with upbeat tunes to lift your mood instantly.</p>
+        </div>
+      </div>
+
+      <div class="vibe-card">
+        <img src="https://media.istockphoto.com/id/610769978/photo/traveler-hipster-looking-at-winter-evening-cityscape-and-purple-sky.jpg?s=612x612&w=0&k=20&c=-XFvae-q5PtWvJuSv-qe-iBNBAuI1sIeDyqrkZrcvAk=" alt="Sad Mood">
+        <div class="info">
+          <h4>Sad & Soulful</h4>
+          <p>When emotions run deep, let the melodies comfort your heart.</p>
+        </div>
+      </div>
+
+      <div class="vibe-card">
+        <img src="https://media.istockphoto.com/id/1492234384/photo/portrait-of-angry-emotional-man-shouting-in-megaphone-with-annoyance-against-purple-studio.jpg?s=612x612&w=0&k=20&c=gO5TmbKEVU1r6ORtfkB8cXLpViD62-g5b8Ake4uIPPI=" alt="Angry Mood">
+        <div class="info">
+          <h4>Angry Energy</h4>
+          <p>Unleash your fire with high-energy beats and powerful sounds.</p>
+        </div>
+      </div>
+
+      <div class="vibe-card">
+        <img src="https://c8.alamy.com/comp/2K497NY/full-body-photo-of-funky-beard-young-guy-dance-wear-sunglass-sport-clothes-isolated-on-violet-color-background-2K497NY.jpg" alt="Calm Mood">
+        <div class="info">
+          <h4>Chill Vibes</h4>
+          <p>Relax and unwind with smooth, calming, and lo-fi instrumentals.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

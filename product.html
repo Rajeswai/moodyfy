@@ -1,0 +1,355 @@
+{% extends 'base.html' %}
+{% block title %}Products - Moodify{% endblock %}
+{% block content %}
+
+<style>
+  body {
+    background-color: #0B0014;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ---------- HERO ---------- */
+  .product-hero {
+    text-align: center;
+    padding: 200px 40px;
+    background: linear-gradient(rgba(11,0,20,0.8), rgba(11,0,20,0.8)),
+      url("https://static.vecteezy.com/system/resources/thumbnails/026/376/104/small/ai-generative-beautiful-young-woman-listening-to-music-on-headphones-purple-background-photo.jpg")
+      center/cover no-repeat;
+  }
+  .product-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ff00cc;
+    text-shadow: 0 0 30px rgba(255,0,204,0.7);
+  }
+  .product-hero p {
+    color: #e3d1f9;
+    font-size: 1.1rem;
+    max-width: 750px;
+    margin: 15px auto 0;
+    line-height: 1.6;
+  }
+
+  /* ---------- PRODUCTS ---------- */
+  .products {
+    padding: 90px 20px;
+    text-align: center;
+  }
+  .products h2 {
+    color: #ff00cc;
+    font-weight: 700;
+    font-size: 2.5rem;
+    text-shadow: 0 0 25px rgba(255,0,204,0.6);
+    margin-bottom: 60px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    justify-items: center;
+  }
+
+  .product-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 0, 204, 0.25);
+    border-radius: 20px;
+    overflow: hidden;
+    width: 240px;
+    transition: 0.4s ease;
+    box-shadow: 0 0 25px rgba(255, 0, 204, 0.1);
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 40px rgba(255, 0, 204, 0.4);
+  }
+  .product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .product-card .info {
+    padding: 18px 15px;
+  }
+  .product-card h3 {
+    color: #ff66ff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .product-card p {
+    color: #d9c8f4;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- VOICE BUTTON ---------- */
+  .voice-assistant {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #ff00cc;
+    color: white;
+    font-size: 30px;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(255, 0, 204, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow: hidden;
+  }
+  .voice-assistant:hover {
+    transform: scale(1.12);
+    background: #ff33cc;
+  }
+  .voice-assistant .voice-icon {
+    position: absolute;
+    font-size: 32px;
+    transition: opacity 0.2s ease;
+  }
+  .voice-assistant .voice-waves {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .voice-assistant .voice-waves span {
+    display: block;
+    width: 6px;
+    height: 12px;
+    background: white;
+    border-radius: 3px;
+    animation: wave 0.8s ease-in-out infinite;
+  }
+  .voice-assistant .voice-waves span:nth-child(2) { animation-delay: 0.15s; }
+  .voice-assistant .voice-waves span:nth-child(3) { animation-delay: 0.3s; }
+  .voice-assistant .voice-waves span:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.7); opacity: 0.6; }
+    50% { transform: scaleY(1.6); opacity: 1; }
+  }
+  .voice-assistant.listening {
+    animation: pulse 1s infinite;
+  }
+  .voice-assistant.listening .voice-icon {
+    opacity: 0;
+  }
+  .voice-assistant.listening .voice-waves {
+    opacity: 1;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 25px rgba(255, 0, 204, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(255, 0, 204, 0.8); }
+    100% { box-shadow: 0 0 25px rgba(255, 0, 204, 0.5); }
+  }
+  .voice-status {
+    position: fixed;
+    bottom: 125px;
+    right: 34px;
+    background: rgba(10, 0, 25, 0.8);
+    border: 1px solid rgba(255, 0, 204, 0.45);
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: #ffb3ff;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    display: none;
+    z-index: 1000;
+  }
+</style>
+
+<!-- ---------- HERO ---------- -->
+<section class="product-hero">
+  <h1>Explore the Sounds of Moodify 🎧</h1>
+  <p>From chill lo-fi to energetic beats — every track is designed to match your emotions perfectly. Discover your vibe!</p>
+  <p>Say "Play 'song name' "</p>
+</section>
+
+<!-- ---------- PRODUCT GRID ---------- -->
+<section class="products">
+  <div class="container">
+    <h2>Our Featured Tracks</h2>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://c.saavncdn.com/347/Background-Music-Kaabil-Hindi-2017-500x500.jpg" alt="Kabil">
+        <div class="info"><h3>Kabil</h3><p>Uplift your mood with joyful rhythms</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://e1.pxfuel.com/desktop-wallpaper/906/396/desktop-wallpaper-hindi-songs-thumbnail.jpg" alt="Galliyan">
+        <div class="info"><h3>Galliyan</h3><p>Relaxing lo-fi tones for peaceful vibes.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://www.dailyexcelsior.com/wp-content/uploads/2024/10/BOLLYWOOD.jpg" alt="Bhool Bhulaiyaa">
+        <div class="info"><h3>Bhool Bhulaiyaa</h3><p>Perfect late-night tunes to help you unwind.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://c.saavncdn.com/941/3-Idiots-Hindi-2021-20250617062844-500x500.jpg" alt="3 idiots">
+        <div class="info"><h3>3 Idiots</h3><p>Fuel your fire with high-tempo beats.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://c.saavncdn.com/editorial/BestOfSadSongsHindi_20240627124807_500x500.jpg" alt="Humnava">
+        <div class="info"><h3>Humnava</h3><p>Emotional ballads that touch your soul.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://upload.wikimedia.org/wikipedia/en/f/ff/Tum_Hi_Ho_cover.jpeg" alt="Aashiqui">
+        <div class="info"><h3>Aashiqui</h3><p>Experience romantic and dreamy synths.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://c.saavncdn.com/795/Ultimate-Love-Songs-Arijit-Singh-Hindi-2020-20250829181002-500x500.jpg" alt="Arijit Hits">
+        <div class="info"><h3>Arijit Hits</h3><p>Healing harmonies that soothe your mind.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ytimg.com/vi/2mDCVzruYzQ/hq720.jpg" alt="Butta Bumma">
+        <div class="info"><h3>Butta Bumma</h3><p>Feel the power of bold, electrifying beats.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ytimg.com/vi/GUNLb2-6kD8/maxresdefault.jpg" alt="Pushpa">
+        <div class="info"><h3>Pushpa</h3><p>Moody electronic vibes for introspective moments.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i.ytimg.com/vi/1NTscMT71qo/hq720.jpg" alt="SRK hits">
+        <div class="info"><h3>SRK Hits</h3><p>Start your day with cheerful, positive tunes.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://i1.sndcdn.com/artworks-5UIxd5dXqMYdd6N4-azCNvw-t500x500.jpg" alt="Saiyaan ji">
+        <div class="info"><h3>Saiyaan Ji</h3><p>Stay productive with smooth beats.</p></div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://source.boomplaymusic.com/group10/M00/07/19/8f3703bbcee04468bf32ac353c06e67f_464_464.jpg" alt="KGF">
+        <div class="info"><h3>KGF Chapter II</h3><p>Step back in time with groovy, nostalgic rhythms.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ---------- VOICE BUTTON ---------- -->
+<div id="voiceStatus" class="voice-status"></div>
+<div id="voiceButton" class="voice-assistant" onclick="startVoiceCommand()">
+  <div class="voice-icon">🎤</div>
+  <div class="voice-waves">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<script>
+function showStatus(el, text, duration = 2500) {
+  if (!el) return;
+  if (el._timer) {
+    clearTimeout(el._timer);
+    el._timer = null;
+  }
+  if (!text) {
+    el.textContent = "";
+    el.style.display = "none";
+    return;
+  }
+  el.textContent = text;
+  el.style.display = "block";
+  if (duration > 0) {
+    el._timer = setTimeout(() => {
+      el.textContent = "";
+      el.style.display = "none";
+      el._timer = null;
+    }, duration);
+  }
+}
+
+function cleanSongName(rawTranscript) {
+  if (!rawTranscript) return "";
+  let text = rawTranscript.toLowerCase();
+  // Focus on words that come after "play" if present
+  if (text.startsWith("play ")) {
+    text = text.slice(5);
+  } else if (text.includes(" play ")) {
+    text = text.split(" play ").pop();
+  }
+  text = text
+    .replace(/\b(play|song|please|music|on youtube|from youtube|open)\b/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) {
+    text = rawTranscript.toLowerCase().trim();
+  }
+  return text;
+}
+
+function startVoiceCommand() {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    alert(" Voice recognition not supported in this browser.");
+    return;
+  }
+
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.continuous = false;
+  recognition.maxAlternatives = 1;
+  const statusEl = document.getElementById("voiceStatus");
+  const buttonEl = document.getElementById("voiceButton");
+
+  recognition.onstart = () => {
+    showStatus(statusEl, "Listening...", 0);
+    if (buttonEl) {
+      buttonEl.classList.add("listening");
+    }
+  };
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript.toLowerCase();
+    const songName = cleanSongName(transcript);
+    console.log("🎧 You said:", transcript);
+
+    if (songName.length > 0) {
+      showStatus(statusEl, `Opening "${songName}" on YouTube...`, 0);
+      window.location.href = `/youtube_redirect?song=${encodeURIComponent(songName)}`;
+    } else {
+      showStatus(statusEl, 'Say "Play" followed by a song.', 2500);
+    }
+
+    if (buttonEl) buttonEl.classList.remove("listening");
+  };
+
+  recognition.onerror = (event) => {
+    console.error("Error:", event.error);
+    showStatus(statusEl, "Could not understand. Try again!", 2000);
+    if (buttonEl) buttonEl.classList.remove("listening");
+  };
+
+  recognition.onend = () => {
+    if (buttonEl) buttonEl.classList.remove("listening");
+    if (statusEl && !statusEl.textContent) {
+      statusEl.style.display = "none";
+    }
+  };
+
+  recognition.start();
+}
+</script>
+
+{% endblock %}
